@@ -7,7 +7,6 @@ import {
   Clock, 
   ArrowRight, 
   Car, 
-  ExternalLink, 
   Navigation, 
   Calendar,
   CheckCircle2,
@@ -21,51 +20,51 @@ import { api } from "../lib/api";
 
 const SHOWROOMS = [
   {
-    id: "london",
-    city: "London",
-    name: "Mayfair Flagship",
-    address: "12 Bruton Lane, Mayfair, London W1J 6QA",
-    phone: "+44 20 7123 4567",
-    email: "london@vintagegallery.com",
+    id: "UP",
+    city: "Uttar Pradesh",
+    name: "Lucknow Gallery",
+    address: "56 Hazratganj, Lucknow, UP 226001",
+    phone: "+91 71231 14567",
+    email: "up@vintagegallery.com",
     hours: "Mon-Sat: 9:00 - 18:00",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&q=80&w=1000",
-    mapUrl: "https://maps.google.com/?q=Mayfair+London",
+    image: "./assets/Location/UP.jpg",
+    mapUrl: "https://maps.google.com/?q=Hazratganj+Lucknow",
     features: ["Private Viewing Suite", "On-site Restoration Workshop", "Concierge Service"]
   },
   {
-    id: "new-york",
-    city: "New York",
-    name: "Manhattan Gallery",
-    address: "450 Park Avenue, New York, NY 10022",
-    phone: "+1 212 555 0199",
-    email: "ny@vintagegallery.com",
+    id: "Delhi",
+    city: "Delhi",
+    name: "Connaught Place Showroom",
+    address: "12 Janpath, Connaught Place, New Delhi, DL 110001",
+    phone: "+91 11 2345 6789",
+    email: "delhi@vintagegallery.com",
     hours: "Mon-Fri: 10:00 - 19:00",
-    image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&q=80&w=1000",
-    mapUrl: "https://maps.google.com/?q=Park+Avenue+New+York",
+    image: "./assets/Location/Delhi.jpg",
+    mapUrl: "https://maps.google.com/?q=Connaught+Place+New+Delhi",
     features: ["Climate Controlled Storage", "Digital Auction Hub", "VIP Lounge"]
   },
   {
-    id: "monaco",
-    city: "Monaco",
-    name: "Monte Carlo Atelier",
-    address: "Place du Casino, 98000 Monaco",
-    phone: "+377 98 06 20 00",
-    email: "monaco@vintagegallery.com",
+    id: "Mumbai",
+    city: "Mumbai",
+    name: "Mumbai Gallery",
+    address: "78 Marine Drive, Mumbai, MH 400020",
+    phone: "+91 22 1234 5678",
+    email: "mumbai@vintagegallery.com",
     hours: "Mon-Sat: 10:00 - 18:00",
-    image: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&q=80&w=1000",
-    mapUrl: "https://maps.google.com/?q=Place+du+Casino+Monaco",
+    image: "./assets/Location/Mumbai.jpeg",
+    mapUrl: "https://maps.google.com/?q=Marine+Drive+Mumbai",
     features: ["Race Heritage Collection", "Harbor-side Delivery", "Event Space"]
   },
   {
-    id: "dubai",
-    city: "Dubai",
-    name: "Downtown Showroom",
-    address: "Sheikh Mohammed bin Rashid Blvd, Dubai",
+    id: "Kalwa",
+    city: "Kalwa",
+    name: "Kalwa Gallery",
+    address: "Waghoba Nagar, Near Kalwa Naka, Thane, MH 400605",
     phone: "+971 4 123 4567",
-    email: "dubai@vintagegallery.com",
+    email: "kalwa@vintagegallery.com",
     hours: "Sun-Thu: 10:00 - 20:00",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=1000",
-    mapUrl: "https://maps.google.com/?q=Downtown+Dubai",
+    image: "./assets/Location/Kalwa.jpg",
+    mapUrl: "https://maps.google.com/?q=Waghoba+Nagar+Kalwa",
     features: ["Desert Performance Lab", "24/7 Secure Access", "Luxury Transport"]
   }
 ];
@@ -101,7 +100,7 @@ export default function LocationsPage() {
         phone: formData.phone,
         city: formData.preferredShowroom,
         message: `SHOWROOM VISIT:\nPreferred Date: ${formData.preferredDate}\n\nMessage: ${formData.message}`,
-        type: "General"
+        type: "Dealer Request"
       });
       
       setSubmitSuccess(true);
@@ -145,7 +144,7 @@ export default function LocationsPage() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&q=80&w=2070" 
+            src="./assets/Brands/bg.webp" 
             className="w-full h-full object-cover opacity-20"
             alt="Global Showrooms"
           />

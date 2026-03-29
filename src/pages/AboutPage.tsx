@@ -27,7 +27,7 @@ export default function AboutPage() {
           >
             <div className="aspect-square rounded-3xl overflow-hidden border-8 border-zinc-800 shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1517153191978-950271b70e9f?auto=format&fit=crop&q=80&w=1000"
+                src="./about.png"
                 alt="Vintage Car Workshop"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"

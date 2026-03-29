@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, ShieldCheck, History, Calendar, Tag, Heart, MapPin, Camera, MessageSquare } from "lucide-react";
+import { ArrowRight, Star, ShieldCheck, History, Heart, Camera, MessageSquare } from "lucide-react";
 import { api } from "../lib/api";
 
 interface Car {
@@ -22,16 +22,12 @@ interface Car {
   countryCode?: string;
 }
 
-const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2070",
-  "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&q=80&w=2070",
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=2070",
-  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=2070"
-];
+const HERO_VIDEO_SRC = "/video/intro-home.mp4";
+const HERO_VIDEO_TIME_KEY = "homeHeroVideoTime";
 
 export default function HomePage() {
   const [featuredCars, setFeaturedCars] = useState<Car[]>([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const fetchCars = async () => {
@@ -45,7 +41,7 @@ export default function HomePage() {
               name: "Manta Ray Beach Buggy",
               brand: "Volkswagen",
               year: 1970,
-              image: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Volkswagen.png",
               description: "A classic beach buggy with a unique design. This Manta Ray features a professionally built 1300cc engine and a reinforced chassis, making it as reliable as it is fun.",
               price: "₹5,25,000",
               location: "Market Drayton, UK",
@@ -61,7 +57,7 @@ export default function HomePage() {
               name: "Delta GT ie 1600",
               brand: "Lancia",
               year: 1989,
-              image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Lancia.webp",
               description: "An iconic Italian hatchback. This Delta GT ie is a remarkably original example, recently imported from Italy and showing minimal wear for its age.",
               price: "₹2,34,000",
               location: "Turin, Italy",
@@ -74,10 +70,10 @@ export default function HomePage() {
             },
             {
               id: "mock-3",
-              name: "Mustang V8 Coupe",
+              name: "Mustang",
               brand: "Ford",
               year: 1965,
-              image: "https://images.unsplash.com/photo-1584345604482-8135a2153c3b?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Dodge-Kingsway.jpg",
               description: "The quintessential American muscle car. This 'A-code' Mustang features the desirable 289 V8 and is finished in stunning Wimbledon White over a Red Pony interior.",
               price: "₹37,80,000",
               location: "London, UK",
@@ -91,10 +87,10 @@ export default function HomePage() {
             },
             {
               id: "mock-4",
-              name: "Singer Nine Le Mans Sports",
-              brand: "Singer",
+              name: "Hindustan Ambassador",
+              brand: "Ambassador",
               year: 1934,
-              image: "https://images.unsplash.com/photo-1527247043589-98e6ac08f56c?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Contessa.jpg",
               description: "A rare pre-war sports car with significant racing pedigree. This Le Mans Sports model has been part of a private collection in Germany for the last two decades.",
               price: "₹44,82,000",
               location: "Munich, Germany",
@@ -134,10 +130,75 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 5000);
-    return () => clearInterval(interval);
+    const videoEl = heroVideoRef.current;
+    if (!videoEl) return;
+
+    const initialStoredTime = Number(sessionStorage.getItem(HERO_VIDEO_TIME_KEY));
+    const hasValidStoredTime = !Number.isNaN(initialStoredTime) && initialStoredTime > 0;
+
+    const handleTimeUpdate = () => {
+      sessionStorage.setItem(HERO_VIDEO_TIME_KEY, videoEl.currentTime.toString());
+    };
+
+    let isTrackingProgress = false;
+    const startTrackingProgress = () => {
+      if (isTrackingProgress) return;
+      isTrackingProgress = true;
+      videoEl.addEventListener("timeupdate", handleTimeUpdate);
+    };
+
+    const applySavedTime = () => {
+      if (
+        hasValidStoredTime &&
+        Number.isFinite(videoEl.duration) &&
+        videoEl.duration > 0
+      ) {
+        const restoredTime = Math.min(initialStoredTime, Math.max(videoEl.duration - 0.1, 0));
+        videoEl.currentTime = restoredTime;
+      }
+
+      startTrackingProgress();
+    };
+
+    const handleLoadedMetadata = () => {
+      applySavedTime();
+    };
+
+    if (videoEl.readyState >= 1) {
+      applySavedTime();
+    } else {
+      videoEl.addEventListener("loadedmetadata", handleLoadedMetadata);
+    }
+
+    const tryPlay = () => {
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Ignore autoplay rejections; browser policies vary by platform.
+        });
+      }
+    };
+
+    tryPlay();
+
+    if (videoEl.readyState >= 1) {
+      startTrackingProgress();
+    }
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        tryPlay();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      videoEl.removeEventListener("timeupdate", handleTimeUpdate);
+      videoEl.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      sessionStorage.setItem(HERO_VIDEO_TIME_KEY, videoEl.currentTime.toString());
+    };
   }, []);
 
   return (
@@ -145,19 +206,18 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={currentImageIndex}
-              src={HERO_IMAGES[currentImageIndex]}
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 0.4, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              alt="Vintage Car Background"
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </AnimatePresence>
+          <video
+            ref={heroVideoRef}
+            autoPlay
+            loop
+            muted
+            defaultMuted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover opacity-40"
+          >
+            <source src={HERO_VIDEO_SRC} type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/50 via-transparent to-zinc-950"></div>
         </div>
 
@@ -189,19 +249,6 @@ export default function HomePage() {
               </Link>
             </div>
           </motion.div>
-        </div>
-
-        {/* Slide Indicators */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex space-x-3 z-20">
-          {HERO_IMAGES.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentImageIndex(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-500 ${
-                index === currentImageIndex ? "bg-amber-500 w-8" : "bg-white/30"
-              }`}
-            />
-          ))}
         </div>
       </section>
 

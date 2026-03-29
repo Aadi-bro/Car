@@ -33,7 +33,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
             className="text-center"
           >
             <img
-              src="https://www.carlogos.org/logo/Rolls-Royce-logo.png"
+              src="./assets/logo.png-0p"
               alt="Rolls Royce Logo"
               className="w-48 md:w-64 h-auto mb-8 invert"
               referrerPolicy="no-referrer"

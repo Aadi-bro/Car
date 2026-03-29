@@ -6,48 +6,73 @@ import { ArrowRight } from "lucide-react";
 const BRANDS = [
   {
     name: "Ford",
-    image: "https://images.unsplash.com/photo-1584345604482-8135a2153c3b?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-ford.avif",
     description: "The pioneer of American automotive manufacturing. From the mass-produced Model T to the legendary Mustang, Ford has defined the spirit of the open road for generations.",
   },
   {
     name: "Rolls Royce",
-    image: "https://images.unsplash.com/photo-1631214503951-37510075f748?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-rr.jpg",
     description: "The pinnacle of luxury and craftsmanship. Since 1904, Rolls-Royce has represented the absolute standard of automotive excellence, defining elegance and silent power.",
   },
   {
     name: "Porsche",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-porche.avif",
     description: "Engineering perfection and racing pedigree. Porsche's commitment to performance and timeless design has created some of the most iconic sports cars in history.",
   },
   {
+    name: "Dodge Kingsway",
+    image: "/assets/Brands/b-Dodge-Kingsway.jpg",
+    description: "A classic American cruiser lineage remembered for robust engineering, confident road presence, and timeless chrome-heavy styling.",
+  },
+  {
     name: "Jaguar",
-    image: "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-jaguar.jpg",
     description: "Grace, space, and pace. Jaguar's legacy of beautiful design and sporting performance is epitomized by the legendary E-Type and XK series.",
   },
   {
     name: "Mercedes Benz",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-mercedes-benz.webp",
     description: "The best or nothing. As the inventor of the automobile, Mercedes-Benz has consistently led the industry in innovation, safety, and luxury for over 130 years.",
   },
   {
-    name: "Lancia",
-    image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=1000",
-    description: "Italian flair and technical innovation. Lancia's history is filled with groundbreaking engineering and a dominant legacy in world rallying.",
+    name: "Honda",
+    image: "/assets/Brands/b-honda.jpg",
+    description: "Honda blends reliability with engineering precision, building a global legacy through lightweight performance and everyday innovation.",
   },
   {
     name: "Cadillac",
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-Cadillac.jpg",
     description: "The standard of the world. Cadillac represents the height of American luxury, known for bold designs and pioneering automotive technology.",
   },
   {
     name: "Chevrolet",
-    image: "https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-Chevrolet.jpg",
     description: "An American icon. From the high-performance Corvette to the stylish Bel Air, Chevrolet has been at the heart of American car culture for over a century.",
   },
   {
     name: "Volkswagen",
-    image: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&q=80&w=1000",
+    image: "/assets/Brands/b-Volkswagen.png",
     description: "The people's car. Volkswagen's simple, reliable, and iconic designs like the Beetle and the Bus have become cultural symbols around the world.",
+  },
+  {
+    name: "Lancia",
+    image: "/assets/Brands/b-Lancia.webp",
+    description: "Italian flair and technical innovation. Lancia's history is filled with groundbreaking engineering and a dominant legacy in world rallying.",
+  },
+  {
+    name: "Contessa",
+    image: "/assets/Brands/b-Contessa.jpg",
+    description: "A celebrated classic sedan identity in the Indian market, known for elegant lines and a nostalgic luxury character.",
+  },
+  {
+    name: "Ambassador",
+    image: "/assets/Brands/b-Ambassador.avif",
+    description: "A beloved classic sedan with enduring road presence, recognized for comfort, durability, and a strong heritage in Indian motoring history.",
+  },
+  {
+    name: "Premier Padmini",
+    image: "/assets/Brands/b-Premier-Padmini.jpeg",
+    description: "An iconic city classic with enduring charm, remembered for practicality, heritage value, and unmistakable silhouette.",
   },
 ];
 
@@ -58,7 +83,7 @@ export default function BrandsPage() {
       <div className="relative h-[40vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2000" 
+            src="/assets/Brands/bg.webp" 
             className="w-full h-full object-cover opacity-30"
             alt="Brands Background"
           />

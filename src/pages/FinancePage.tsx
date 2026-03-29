@@ -7,8 +7,6 @@ import {
   TrendingDown, 
   ArrowRight, 
   CheckCircle2, 
-  Info, 
-  DollarSign, 
   User, 
   Mail, 
   Phone, 
@@ -16,8 +14,6 @@ import {
   HelpCircle,
   ChevronDown,
   ChevronUp,
-  Percent,
-  Calendar,
   Car,
   IndianRupee
 } from "lucide-react";
@@ -149,7 +145,7 @@ export default function FinancePage() {
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=2070" 
+            src="./assets/Finance/finance.jpg" 
             className="w-full h-full object-cover opacity-20"
             alt="Financing"
           />

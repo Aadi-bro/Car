@@ -9,7 +9,6 @@ import {
   ArrowRight, 
   CheckCircle2, 
   Info, 
-  Upload, 
   User, 
   Mail, 
   Phone, 
@@ -143,7 +142,7 @@ export default function SellPage() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=2070" 
+            src="./assets/Sell/sp.jpg" 
             className="w-full h-full object-cover opacity-30"
             alt="Sell Your Car"
           />

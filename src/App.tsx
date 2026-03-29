@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { Routes, Route, Link, useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { motion } from "motion/react";
 import { Car, ShieldAlert, ArrowLeft, Phone, Clock, Instagram, Facebook, Twitter } from "lucide-react";
-import { api } from "./lib/api";
 import HomePage from "./pages/HomePage";
 import CarsPage from "./pages/CarsPage";
 import CarDetailPage from "./pages/CarDetailPage";
@@ -13,19 +12,15 @@ import FinancePage from "./pages/FinancePage";
 import ServicesPage from "./pages/ServicesPage";
 import LocationsPage from "./pages/LocationsPage";
 import BrandsPage from "./pages/BrandsPage";
-import BrandDetailPage from "./pages/BrandDetailPage";
+import BrandDetailPage from "./pages/BrandDetailPage.tsx";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import AdminPage from "./pages/AdminPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
 import SplashScreen from "./components/SplashScreen";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
-
-interface ErrorBoundaryProps {
-  children: React.ReactNode;
-}
-
-interface ErrorBoundaryState {
-  hasError: boolean;
-  error: any;
-}
 
 class ErrorBoundary extends React.Component<any, any> {
   state = { hasError: false, error: null };
@@ -103,25 +98,6 @@ function Footer() {
   );
 }
 
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="max-w-md"
-      >
-        <h1 className="text-4xl font-serif font-bold text-white mb-4 uppercase tracking-widest">{title}</h1>
-        <div className="h-1 w-20 bg-amber-500 mx-auto mb-8" />
-        <p className="text-zinc-400 mb-8">This section is currently under development as we expand our digital showroom experience.</p>
-        <Link to="/" className="inline-block px-8 py-3 bg-white text-black font-bold uppercase tracking-widest text-xs hover:bg-amber-500 hover:text-white transition-all">
-          Back to Home
-        </Link>
-      </motion.div>
-    </div>
-  );
-}
-
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -159,6 +135,11 @@ export default function App() {
             <Route path="/finance" element={<FinancePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/locations" element={<LocationsPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           </Routes>
         </main>
         <Footer />

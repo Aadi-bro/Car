@@ -60,7 +60,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-white font-serif font-bold">Call Us</h3>
-                  <p className="text-zinc-500 text-sm">+1 (555) 123-4567</p>
+                  <p className="text-zinc-500 text-sm">+19 555 123-4567</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4 mb-6">
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-white font-serif font-bold">Email Us</h3>
-                  <p className="text-zinc-500 text-sm">concierge@vintagegallery.com</p>
+                  <p className="text-zinc-500 text-sm">vintage@gallery.com</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
@@ -78,7 +78,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-white font-serif font-bold">Visit Us</h3>
-                  <p className="text-zinc-500 text-sm">123 Heritage Drive, London, UK</p>
+                  <p className="text-zinc-500 text-sm">Mumbai, Kalwa, IN</p>
                 </div>
               </div>
             </div>

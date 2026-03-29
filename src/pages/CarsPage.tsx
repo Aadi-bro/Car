@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
-import { Search, Filter, Calendar, Tag, Heart, MessageSquare, Camera, ArrowRight, ChevronDown, SlidersHorizontal, LayoutGrid, List, X, Wrench, IndianRupee, Plus } from "lucide-react";
+import { Search, Filter, Calendar, Tag, ArrowRight, SlidersHorizontal, LayoutGrid, List, X, Wrench, IndianRupee, Plus } from "lucide-react";
 import { api } from "../lib/api";
 
 interface Car {
@@ -56,14 +56,14 @@ export default function CarsPage() {
     const fetchCars = async () => {
       try {
         const carsData = await api.cars.getAll();
-        if (carsData.length === 0) {
-          const mockCars: Car[] = [
+        
+        const mockCars: Car[] = [
             {
               id: "mock-1",
               name: "Manta Ray Beach Buggy",
               brand: "Volkswagen",
               year: 1970,
-              image: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Volkswagen.png",
               description: "A classic beach buggy with a unique design. This Manta Ray features a professionally built 1300cc engine and a reinforced chassis, making it as reliable as it is fun.",
               price: "₹5,25,000",
               numericPrice: 525000,
@@ -83,7 +83,7 @@ export default function CarsPage() {
               name: "Delta GT ie 1600",
               brand: "Lancia",
               year: 1989,
-              image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Lancia.webp",
               description: "An iconic Italian hatchback. This Delta GT ie is a remarkably original example, recently imported from Italy and showing minimal wear for its age.",
               price: "₹2,34,000",
               numericPrice: 234000,
@@ -103,7 +103,7 @@ export default function CarsPage() {
               name: "Mustang V8 Coupe",
               brand: "Ford",
               year: 1965,
-              image: "https://images.unsplash.com/photo-1584345604482-8135a2153c3b?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-ford.avif",
               description: "The quintessential American muscle car. This 'A-code' Mustang features the desirable 289 V8 and is finished in stunning Wimbledon White over a Red Pony interior.",
               price: "₹37,80,000",
               numericPrice: 3780000,
@@ -121,10 +121,10 @@ export default function CarsPage() {
             },
             {
               id: "mock-4",
-              name: "Singer Nine Le Mans Sports",
-              brand: "Singer",
+              name: "Cadillac Eldorado Brougham",
+              brand: "Cadillac",
               year: 1934,
-              image: "https://images.unsplash.com/photo-1527247043589-98e6ac08f56c?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-Cadillac.jpg",
               description: "A rare pre-war sports car with significant racing pedigree. This Le Mans Sports model has been part of a private collection in Germany for the last two decades.",
               price: "₹44,82,000",
               numericPrice: 4482000,
@@ -145,7 +145,7 @@ export default function CarsPage() {
               name: "911 Carrera RS",
               brand: "Porsche",
               year: 1973,
-              image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-porche.avif",
               description: "The ultimate classic 911. This Carrera RS 2.7 is one of the most sought-after collector cars in the world, featuring the iconic 'ducktail' spoiler and Fuchs wheels.",
               price: "₹2,20,50,000",
               numericPrice: 22050000,
@@ -165,7 +165,7 @@ export default function CarsPage() {
               name: "E-Type Series 1",
               brand: "Jaguar",
               year: 1961,
-              image: "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&q=80&w=1000",
+              image: "/assets/Brands/b-jaguar.jpg",
               description: "Enzo Ferrari called it 'the most beautiful car ever made.' This Series 1 3.8-litre Roadster is a matching-numbers example in its original color of Opalescent Silver Blue.",
               price: "₹89,25,000",
               numericPrice: 8925000,
@@ -181,6 +181,8 @@ export default function CarsPage() {
               condition: "Excellent"
             }
           ];
+          
+        if (!carsData || carsData.length === 0) {
           setAllCars(mockCars);
         } else {
           const processedCars = carsData.map((data: any) => {
@@ -201,10 +203,135 @@ export default function CarsPage() {
               condition: data.condition || "Excellent"
             };
           });
-          setAllCars(processedCars);
+          setAllCars(processedCars.length > 0 ? processedCars : mockCars);
         }
       } catch (error) {
         console.error("Error fetching cars:", error);
+        const mockCars: Car[] = [
+          {
+            id: "mock-1",
+            name: "Manta Ray Beach Buggy",
+            brand: "Volkswagen",
+            year: 1970,
+            image: "/assets/Brands/b-Volkswagen.png",
+            description: "A classic beach buggy with a unique design. This Manta Ray features a professionally built 1300cc engine and a reinforced chassis, making it as reliable as it is fun.",
+            price: "₹5,25,000",
+            numericPrice: 525000,
+            location: "Market Drayton, UK",
+            engine: "1300cc Air-cooled Flat-4",
+            mileage: "4,378 miles",
+            numericMileage: 4378,
+            transmission: "4-Speed Manual",
+            bids: 16,
+            timeLeft: "5h 10m 51s",
+            countryCode: "🇬🇧",
+            bodyStyle: "Roadster",
+            condition: "Excellent"
+          },
+          {
+            id: "mock-2",
+            name: "Delta GT ie 1600",
+            brand: "Lancia",
+            year: 1989,
+            image: "/assets/Brands/b-Lancia.webp",
+            description: "An iconic Italian hatchback. This Delta GT ie is a remarkably original example, recently imported from Italy and showing minimal wear for its age.",
+            price: "₹2,34,000",
+            numericPrice: 234000,
+            location: "Turin, Italy",
+            engine: "1585cc Twin-Cam i.e.",
+            mileage: "213,124 km",
+            numericMileage: 213124,
+            transmission: "5-Speed Manual",
+            bids: 4,
+            timeLeft: "1d 3h 00m",
+            countryCode: "🇮🇹",
+            bodyStyle: "Hatchback",
+            condition: "Restored"
+          },
+          {
+            id: "mock-3",
+            name: "Mustang V8 Coupe",
+            brand: "Ford",
+            year: 1965,
+            image: "/assets/Brands/b-ford.avif",
+            description: "The quintessential American muscle car. This 'A-code' Mustang features the desirable 289 V8 and is finished in stunning Wimbledon White over a Red Pony interior.",
+            price: "₹37,80,000",
+            numericPrice: 3780000,
+            location: "London, UK",
+            engine: "4.7L 289ci V8",
+            mileage: "47,020 miles",
+            numericMileage: 47020,
+            transmission: "3-Speed Automatic",
+            bids: 0,
+            timeLeft: "7d 12h",
+            isSpotlight: true,
+            countryCode: "🇬🇧",
+            bodyStyle: "Coupe",
+            condition: "Pristine"
+          },
+          {
+            id: "mock-4",
+            name: "Cadillac Eldorado Brougham",
+            brand: "Cadillac",
+            year: 1934,
+            image: "/assets/Brands/b-Cadillac.jpg",
+            description: "A rare pre-war sports car with significant racing pedigree. This Le Mans Sports model has been part of a private collection in Germany for the last two decades.",
+            price: "₹44,82,000",
+            numericPrice: 4482000,
+            location: "Munich, Germany",
+            engine: "972cc Overhead Cam",
+            mileage: "9,999 km",
+            numericMileage: 9999,
+            transmission: "4-Speed Manual",
+            bids: 0,
+            timeLeft: "14d 2h",
+            isSpotlight: true,
+            countryCode: "🇩🇪",
+            bodyStyle: "Roadster",
+            condition: "Original"
+          },
+          {
+            id: "mock-5",
+            name: "911 Carrera RS",
+            brand: "Porsche",
+            year: 1973,
+            image: "/assets/Brands/b-porche.avif",
+            description: "The ultimate classic 911. This Carrera RS 2.7 is one of the most sought-after collector cars in the world, featuring the iconic 'ducktail' spoiler and Fuchs wheels.",
+            price: "₹2,20,50,000",
+            numericPrice: 22050000,
+            location: "Stuttgart, Germany",
+            engine: "2.7L Flat-6 Air-cooled",
+            mileage: "52,000 km",
+            numericMileage: 52000,
+            transmission: "5-Speed Manual",
+            bids: 12,
+            timeLeft: "2d 5h",
+            countryCode: "🇩🇪",
+            bodyStyle: "Coupe",
+            condition: "Pristine"
+          },
+          {
+            id: "mock-6",
+            name: "E-Type Series 1",
+            brand: "Jaguar",
+            year: 1961,
+            image: "/assets/Brands/b-jaguar.jpg",
+            description: "Enzo Ferrari called it 'the most beautiful car ever made.' This Series 1 3.8-litre Roadster is a matching-numbers example in its original color of Opalescent Silver Blue.",
+            price: "₹89,25,000",
+            numericPrice: 8925000,
+            location: "London, UK",
+            engine: "3.8L Straight-6",
+            mileage: "38,500 miles",
+            numericMileage: 38500,
+            transmission: "4-Speed Manual",
+            bids: 8,
+            timeLeft: "12h 45m",
+            countryCode: "🇬🇧",
+            bodyStyle: "Convertible",
+            condition: "Excellent"
+          }
+        ];
+        setAllCars(mockCars);
       } finally {
         setLoading(false);
       }
@@ -258,7 +385,7 @@ export default function CarsPage() {
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2070" 
+            src="./assets/Brands/bg.webp" 
             className="w-full h-full object-cover opacity-30"
             alt="Inventory Header"
           />
@@ -504,7 +631,7 @@ export default function CarsPage() {
 
             <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-8" : "space-y-6"}>
               <AnimatePresence mode="popLayout">
-                {filteredAndSortedCars.map((car, index) => (
+                {filteredAndSortedCars.map((car) => (
                   <motion.div
                     key={car.id}
                     layout

@@ -3,11 +3,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { 
   Wrench, 
   ShieldCheck, 
-  Clock, 
   Settings, 
   ArrowRight, 
   CheckCircle2, 
-  Info, 
   User, 
   Mail, 
   Phone, 
@@ -144,7 +142,7 @@ export default function ServicesPage() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=2070" 
+            src="./assets/service/service.webp" 
             className="w-full h-full object-cover opacity-20"
             alt="Service Workshop"
           />
@@ -436,11 +434,11 @@ export default function ServicesPage() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3 text-white font-bold">
                   <Warehouse className="w-4 h-4 text-amber-500" />
-                  <span>12 Bruton Lane, Mayfair, London</span>
+                  <span>Thane, Near Talao Pali, Maharashtra</span>
                 </div>
                 <div className="flex items-center space-x-3 text-white font-bold">
                   <Phone className="w-4 h-4 text-amber-500" />
-                  <span>+44 20 7123 4567</span>
+                  <span>+91 22 1234 5678</span>
                 </div>
               </div>
             </div>
